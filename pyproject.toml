@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optpricer"
+version = "0.1.0"
+description = "Open-source options pricing & analytics — BSM, Black 76, Bachelier, CRR, with a FastAPI server."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "setchepa" }]
+keywords = [
+  "options",
+  "options-pricing",
+  "black-scholes",
+  "black-76",
+  "bachelier",
+  "binomial-tree",
+  "implied-volatility",
+  "greeks",
+  "quantitative-finance",
+  "fastapi",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.12.0",
+  "pandas>=2.0.0",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2.40", "tabulate>=0.9.0"]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=4.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/optpricer"
+Documentation = "https://github.com/your-username/optpricer/tree/main/docs"
+Issues = "https://github.com/your-username/optpricer/issues"
+Source = "https://github.com/your-username/optpricer"
+
+[tool.setuptools]
+packages = ["engine", "engine.models", "engine.analytics",
+            "api", "api.routers", "api.models", "api.middleware"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
